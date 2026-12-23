@@ -1,5 +1,19 @@
 # Smart Farming Assistant
 
+## Install on an Android phone
+
+### [Download the app (APK)](https://github.com/rithvik145/smart-farming/releases/latest/download/SmartFarming-demo.apk)
+
+1. Open this page on the phone and tap the link above.
+2. Open the downloaded file and tap **Install**.
+3. If Android asks, allow your browser to install apps, then go back and tap **Install** again. Play Protect may warn about an unknown developer, because the app is not on the Play Store.
+
+Needs Android 8 or newer. This is the demo version: it works without a server, and its photo result is a labelled sample, not a real diagnosis.
+
+![How the app works](docs/app-flowchart.png)
+
+## About
+
 Flutter app + FastAPI server: soil test -> crop choice -> photo health checks -> stage-wise advice, offline first, in English, Hindi, Telugu and Tamil.
 
 ## Before real farmers use it
@@ -34,7 +48,7 @@ Without it everything else works and photos wait in the queue.
 cd app
 flutter run --dart-define=API_URL=http://YOUR-COMPUTER-IP:8000
 ```
-The address can also be changed in the app: translate icon -> Server address. Debug builds allow plain HTTP; release builds need an HTTPS server and your own signing key.
+The address can also be changed in the app: Settings -> Server address. Debug builds allow plain HTTP; release builds need an HTTPS server and your own signing key.
 
 ## Tests
 ```bash
