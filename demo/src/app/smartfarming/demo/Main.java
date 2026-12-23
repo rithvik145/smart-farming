@@ -5,6 +5,7 @@ import android.app.Activity;
 import android.content.ContentValues;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.content.res.Configuration;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -24,6 +25,7 @@ public class Main extends Activity {
     getWindow().setStatusBarColor(0xFF1F6B3A);
     tts = new TextToSpeech(this, s -> ttsReady = s == TextToSpeech.SUCCESS);
     web = new WebView(this);
+    web.setBackgroundColor(0xFF1F6B3A);
     WebSettings s = web.getSettings();
     s.setJavaScriptEnabled(true); s.setDomStorageEnabled(true); s.setGeolocationEnabled(true); s.setAllowFileAccess(false);
     web.addJavascriptInterface(new Object() {
@@ -32,6 +34,9 @@ public class Main extends Activity {
         if (!ttsReady || tts.isLanguageAvailable(l) < TextToSpeech.LANG_AVAILABLE) return false;
         tts.setLanguage(l); tts.setSpeechRate(0.9f);
         return tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "a") == TextToSpeech.SUCCESS;
+      }
+      @JavascriptInterface public boolean dark() {
+        return (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
       }
     }, "Phone");
     web.setWebViewClient(new WebViewClient() {
@@ -82,6 +87,7 @@ public class Main extends Activity {
     files = null;
   }
 
+  @Override public void onConfigurationChanged(Configuration c) { super.onConfigurationChanged(c); web.evaluateJavascript("look()", null); }
   @Override public void onBackPressed() {
     web.evaluateJavascript("goBack()", v -> { if (!"true".equals(v)) finish(); });
   }
