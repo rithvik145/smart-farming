@@ -1,0 +1,48 @@
+/* Same rules as server/app/recommend.py and advisory.py, so the demo works with no server. */
+var DAY=864e5, iso=function(d){return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+var plus=function(s,n){return new Date(Date.parse(s)+n*DAY).toISOString().slice(0,10)}, gap=function(a,b){return Math.round((Date.parse(b)-Date.parse(a))/DAY)};
+var has=function(v){return v!==undefined&&v!==null};
+function level(k,v){if(!has(v))return null;var l=D.LEVELS[k];return v<l[0]?'low':v>l[1]?'high':'medium'}
+function rng(v,lo,hi,t){return v>=lo&&v<=hi?1:Math.max(0,1-(v<lo?lo-v:v-hi)/t)}
+function recommend(soil,cl,season,water,type){
+  var miss=[],out=[];if(!['ph','n','p','k'].every(function(k){return has(soil[k])}))miss.push('soil_test');if(!cl)miss.push('climate');
+  Object.keys(D.CROPS).forEach(function(name){var c=D.CROPS[name],f={};if(c.seasons.indexOf(season)<0)return;
+    if(has(soil.ph))f.ph=rng(soil.ph,c.ph[0],c.ph[1],1.8);
+    var ns=[];['n','p','k'].forEach(function(k,i){var l=level(k,soil[k]);if(!l)return;var s={low:.45,medium:.8,high:1}[l],h=Math.min(1,c.npk[i]/[120,60,60][i]);ns.push(1-(1-s)*(.3+.7*h))});
+    if(ns.length)f.nutrients=ns.reduce(function(a,b){return a+b})/ns.length;
+    if(cl){f.temperature=rng(cl.mean_temp,c.temp[0],c.temp[1],8);f.water=Math.min(1,(cl.rain_mm*Math.min(c.days,150)/120*.75+D.SRC[water])/c.water_mm);
+      var ex=cl.rain_mm*Math.min(c.days,120)/120/c.water_mm;if(ex>1.3&&['rice','sugarcane'].indexOf(name)<0)f.water=Math.max(.3,1-(ex-1.3)*.6)}
+    else f.water=water!='rainfed'?Math.min(1,D.SRC[water]/c.water_mm):c.water_mm<=400?1:Math.max(.2,400/c.water_mm);
+    if(type!='unknown')f.soil=c.soils.indexOf(type)>=0?1:.5;
+    var ks=Object.keys(f),t=0,s=0;ks.forEach(function(k){t+=D.W[k];s+=D.W[k]*f[k]});s=s/t*(.5+.5*Math.min(1,Math.min.apply(0,ks.map(function(k){return f[k]}))/.5));
+    out.push({crop:name,score:Math.round(s*100),good:ks.filter(function(k){return f[k]>=.85}),weak:ks.filter(function(k){return f[k]<.6}),days:c.days,water_mm:c.water_mm,cost:c.cost,y:c.yield_t_ha.map(function(y){return Math.round(y*100/2.471)*10})})});
+  out.sort(function(a,b){return b.score-a.score||(a.crop<b.crop?-1:1)});
+  var tips=[];if(soil.ph<5.5)tips.push('add_lime');if(soil.ph>8.5)tips.push('add_gypsum');if(level('oc',soil.oc)=='low')tips.push('add_compost');if(soil.ec>2)tips.push('salty_soil');if(soil.zn<.6)tips.push('add_zinc');
+  ['n','p','k'].forEach(function(k){if(level(k,soil[k])=='low')tips.push('low_'+k)});
+  return{crops:out.slice(0,5),tips:tips,missing:miss}}
+function stageOf(crop,sow,today){var age=gap(sow,today),days=D.CROPS[crop].days;if(age<0)return{stage:'not_sown',age:age,days:days};
+  var e=D.ENDSBY[crop]||D.ENDS;for(var i=0;i<4;i++)if(age<e[i]*days)return{stage:D.STAGES[i],age:age,days:days};return{stage:'harvest',age:age,days:days}}
+function advice(o){var st=stageOf(o.crop,o.sow,o.today),s=st.stage,w=o.wx,items=[],T=o.today,add=function(kind,code,p,u){items.push({kind:kind,code:code,params:p||{},urgent:!!u})};
+  var sum=function(n){return w.filter(function(d){return d.date>=T&&d.date<=plus(T,n)}).reduce(function(a,d){return a+d.rain},0)};
+  if(s=='harvest')add('harvest','harvest_ready',{},1);
+  if(s!='not_sown')(function(){
+    if(s=='harvest')return add('irrigation','stop_before_harvest');if(!w)return add('irrigation','check_soil_no_forecast');
+    var r3=Math.round(sum(2));if(o.crop=='rice'&&o.water!='rainfed'&&(s=='vegetative'||s=='flowering'))return r3>=20?add('irrigation','wait_for_rain',{rain:r3}):add('irrigation','rice_standing_water');
+    var start=[o.irrigated||'',o.sow,plus(T,-14)].sort().pop(),raw=D.RAW[o.type],def=0,use=function(d){def=Math.max(0,def+d.et0*D.KC[s]-d.rain*.8)};
+    w.forEach(function(d){if(d.date>start&&d.date<T)use(d)});def=Math.min(def,raw*1.5);
+    if(def>=raw){if(r3*.8>=.6*def)return add('irrigation','wait_for_rain',{rain:r3});if(o.water=='rainfed')return add('irrigation','rainfed_dry',{},1);
+      var mm=def/D.EFF[o.water];return add('irrigation','irrigate_now',{mm:Math.round(mm),litres:Math.round(mm*4047*o.acres/1000)*1000},1)}
+    for(var i=0;i<w.length;i++)if(w[i].date>=T){use(w[i]);if(def>=raw)return o.water=='rainfed'?add('irrigation','rainfed_ok'):add('irrigation','irrigate_on',{date:plus(w[i].date,1)})}
+    add('irrigation','enough_water')})();
+  var c=D.CROPS[o.crop],npk=['n','p','k'].map(function(k,i){return c.npk[i]*({low:1.25,high:.75}[level(k,o.soil[k])]||1)/2.471*o.acres}),fp={};
+  var sb=['n','p','k'].every(function(k){return has(o.soil[k])}),hold=w?sum(1)>=20:false;
+  if(s=='not_sown'||s=='germination'){var dap=npk[1]/.46;add('fertilizer','basal',{dap:Math.round(dap),urea:Math.round(Math.max(0,(c.legume?npk[0]:npk[0]/3)-dap*.18)/.46),mop:Math.round(npk[2]/.6),soil_based:sb,hold_for_rain:hold})}
+  else if((s=='vegetative'||s=='flowering')&&!c.legume)add('fertilizer','top_dress_'+s,{urea:Math.round(npk[0]/3/.46),soil_based:sb,hold_for_rain:hold});
+  else add('fertilizer','none_now');
+  if(s!='not_sown'&&s!='harvest'&&(!o.lastPhoto||gap(o.lastPhoto,T)>=7))add('protection','take_photo');
+  if(w){var a=w.filter(function(d){return d.date>=T&&d.date<=plus(T,4)}),mx=function(k){return Math.max.apply(0,a.map(function(d){return d[k]}))};
+    if(a.length){var tmin=Math.min.apply(0,a.map(function(d){return d.tmin})),hum=a.reduce(function(x,d){return x+d.humidity},0)/a.length;
+      if(a.filter(function(d){var m=(d.tmax+d.tmin)/2;return d.humidity>=80&&m>=15&&m<=30}).length>=2&&['vegetative','flowering','maturity'].indexOf(s)>=0)add('protection','fungal_risk',{issue:D.FUNGAL[o.crop]||'leaf_spot'});
+      if(mx('tmax')>=35&&hum<50)add('protection','hot_dry_pests');if(mx('rain')>=50)add('protection','heavy_rain',{rain:Math.round(mx('rain'))},1);if(mx('tmax')>=40)add('protection','heat',{temp:Math.round(mx('tmax'))},1);if(tmin<=4)add('protection','frost',{temp:Math.round(tmin)},1)}}
+  return{stage:st,items:items,forecast:w?w.filter(function(d){return d.date>=T}):null}}
+if(typeof module!='undefined')module.exports={recommend:recommend,advice:advice};
