@@ -1,0 +1,12 @@
+[project]
+name = "smart-farming-server"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["fastapi", "uvicorn", "sqlalchemy>=2", "psycopg[binary]", "python-multipart", "pillow", "httpx", "anthropic", "tzdata"]
+[dependency-groups]
+dev = ["pytest"]
+[tool.uv]
+package = false
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

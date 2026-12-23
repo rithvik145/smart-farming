@@ -1,0 +1,6 @@
+.venv/
+.pgdata/
+uploads/
+.env
+__pycache__/
+.pytest_cache/
