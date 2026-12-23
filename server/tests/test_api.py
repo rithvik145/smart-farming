@@ -120,6 +120,14 @@ class Fake(BaseHTTPRequestHandler):
     def do_POST(self):
         self.seen.append((dict(self.headers), json.loads(self.rfile.read(int(self.headers["content-length"])))))
         a = self.answers.pop(0)
+        if a == "no_credit":
+            body = json.dumps({"type": "error", "error": {"type": "invalid_request_error", "message": "Your credit balance is too low"}}).encode()
+            self.send_response(400)
+            self.send_header("content-type", "application/json")
+            self.send_header("content-length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
         body = json.dumps({"id": "msg_1", "type": "message", "role": "assistant", "model": "claude-opus-5-6",
                            "content": [{"type": "text", "text": json.dumps(a)}] if isinstance(a, dict) else [],
                            "stop_reason": "end_turn" if isinstance(a, dict) else a, "stop_sequence": None,
@@ -179,6 +187,17 @@ def test_refusal_fails_and_bad_schema_retries(client, claude):
     worker.step()
     st = {s["id"]: (s["status"], s["error"]) for s in f.get("/sync").json()["scans"]}
     assert st == {a: ("failed", "ai_declined"), b: ("queued", None)}
+
+
+def test_no_credit_keeps_photo_queued(client, claude):
+    f = Farm(client).setup()
+    f.scan()
+    claude.answers.append("no_credit")
+    worker.step()
+    d = f.get("/sync").json()
+    assert (d["scans"][0]["status"], d["ai"]) == ("queued", "not_configured")
+    with Session() as db:
+        assert db.get(Scan, d["scans"][0]["id"]).attempts == 0
 
 
 def test_soil_card_needs_farmer_confirmation(client, claude):

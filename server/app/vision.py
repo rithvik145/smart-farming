@@ -12,7 +12,7 @@ LANGUAGES = {"en": "English", "hi": "Hindi", "te": "Telugu", "ta": "Tamil"}
 
 
 class NotConfigured(Exception):
-    """No working AI credentials; keep the photo queued."""
+    """No working AI credentials or no credit; keep the photo queued."""
 
 
 class Retry(Exception):
@@ -80,7 +80,9 @@ def _ask(content, schema):
     except (anthropic.RateLimitError, anthropic.APIConnectionError) as e:
         raise Retry(type(e).__name__) from e
     except anthropic.APIStatusError as e:
-        if e.status_code >= 500 or "credit balance" in str(e.message):
+        if "credit balance" in str(e.message):  # an account problem, not a problem with the photo
+            raise NotConfigured from e
+        if e.status_code >= 500:
             raise Retry(type(e).__name__) from e
         raise Rejected("ai_rejected") from e
     except (anthropic.AnthropicError, TypeError) as e:  # the SDK found no credentials at all
