@@ -23,6 +23,7 @@ class AppData {
     this.lang, this.farmer, this.plots = const [], this.soils = const [], this.cycles = const [], this.scans = const [],
     this.recs = const {}, this.advice = const {}, this.waiting = const {}, this.failed = 0, this.online = true,
     this.syncing = false, this.ai = 'unknown', this.server = defaultServer,
+    this.theme = 'auto', this.size = 'm',
   });
   final String? lang;
   final Doc? farmer;
@@ -31,7 +32,7 @@ class AppData {
   final Set<String> waiting;
   final int failed;
   final bool online, syncing;
-  final String ai, server;
+  final String ai, server, theme, size;
 
   String t(String key, [Map<String, Object?> args = const {}]) => s.tr(lang ?? 'en', key, args);
 
@@ -48,7 +49,7 @@ class AppData {
 
   AppData copy({bool? online, bool? syncing, String? ai}) => AppData(
       lang: lang, farmer: farmer, plots: plots, soils: soils, cycles: cycles, scans: scans, recs: recs, advice: advice,
-      waiting: waiting, failed: failed, server: server,
+      waiting: waiting, failed: failed, server: server, theme: theme, size: size,
       online: online ?? this.online, syncing: syncing ?? this.syncing, ai: ai ?? this.ai);
 }
 
@@ -76,6 +77,7 @@ class AppNotifier extends AsyncNotifier<AppData> {
     Map<String, Doc> byId(List<Doc> l) => {for (final d in l) d['id'] as String: d};
     return AppData(
       lang: await _db.get('lang'), server: await _db.get('server') ?? defaultServer,
+      theme: await _db.get('theme') ?? 'auto', size: await _db.get('size') ?? 'm',
       farmer: (await _db.docs('farmer')).firstOrNull,
       plots: await _db.docs('plot'), soils: await _db.docs('soil'), cycles: await _db.docs('cycle'), scans: await _db.docs('scan'),
       recs: byId(await _db.docs('rec')), advice: byId(await _db.docs('advice')),
@@ -127,6 +129,12 @@ class AppNotifier extends AsyncNotifier<AppData> {
     await _db.set('lang', lang);
     final f = state.value?.farmer;
     if (f != null) return _save('farmer', {...f, 'language': lang}, kind: 'farmer', body: {...f, 'language': lang});
+    await _reload();
+  }
+
+  /// Screen colour ('theme') or text size ('size').
+  Future<void> setLook(String key, String value) async {
+    await _db.set(key, value);
     await _reload();
   }
 

@@ -49,7 +49,7 @@ class _HomeState extends ConsumerState<HomeScreen> with WidgetsBindingObserver {
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 48),
                   child: Column(children: [
-                    const Icon(Icons.grass, size: 88, color: green),
+                    Icon(Icons.grass, size: 88, color: context.leaf),
                     const SizedBox(height: 16),
                     Text(d.t('no_fields'), style: context.text.titleMedium, textAlign: TextAlign.center),
                   ]),
@@ -75,10 +75,10 @@ class _PlotCard extends StatelessWidget {
     final stage = c == null ? null : d.advice[c['id']]?['stage'];
     final urgent = c != null && ((d.advice[c['id']]?['items'] as List?)?.any((i) => i['urgent'] == true) ?? false);
     return Panel(
-      edge: urgent ? amber : null,
+      edge: urgent ? context.amber : null,
       onTap: () => context.go(FieldScreen(p['id'])),
       child: Row(children: [
-        SizedBox(width: 56, child: Center(child: c == null ? const Icon(Icons.grass, size: 40, color: soil) : Text(cropIcons[c['crop']] ?? '🌱', style: const TextStyle(fontSize: 38)))),
+        SizedBox(width: 56, child: Center(child: c == null ? Icon(Icons.grass, size: 40, color: context.earth) : Text(cropIcons[c['crop']] ?? '🌱', style: TextStyle(fontSize: 38)))),
         const SizedBox(width: 12),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -86,7 +86,7 @@ class _PlotCard extends StatelessWidget {
             Text(c == null ? d.t('choose_crop') : [d.t('c.${c['crop']}'), if (stage != null) d.t('s.${stage['stage']}')].join(' · ')),
           ]),
         ),
-        if (urgent) const Icon(Icons.notifications_active, color: amber, size: 30),
+        if (urgent) Icon(Icons.notifications_active, color: context.amber, size: 30),
         const Icon(Icons.chevron_right, size: 30),
       ]),
     );

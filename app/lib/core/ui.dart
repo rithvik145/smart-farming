@@ -9,8 +9,9 @@ import 'app_state.dart';
 const green = Color(0xFF1F6B3A), soil = Color(0xFF8A5A2B), paper = Color(0xFFFBF8F0);
 const amber = Color(0xFFB45F06), red = Color(0xFFB3261E);
 
-ThemeData appTheme() {
-  final base = ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: green, surface: paper), scaffoldBackgroundColor: paper);
+ThemeData appTheme(Brightness b) {
+  final dark = b == Brightness.dark, back = dark ? const Color(0xFF111511) : paper;
+  final base = ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: green, brightness: b, surface: back), scaffoldBackgroundColor: back);
   final t = base.textTheme;
   return base.copyWith(
     textTheme: t.copyWith(
@@ -20,13 +21,26 @@ ThemeData appTheme() {
       bodyMedium: t.bodyMedium?.copyWith(fontSize: 16, height: 1.4),
     ),
     appBarTheme: const AppBarTheme(backgroundColor: green, foregroundColor: Colors.white),
-    filledButtonTheme: FilledButtonThemeData(style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(60), textStyle: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700))),
+    filledButtonTheme: FilledButtonThemeData(style: FilledButton.styleFrom(backgroundColor: dark ? const Color(0xFF2A7D47) : green, foregroundColor: Colors.white, minimumSize: const Size.fromHeight(60), textStyle: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700))),
     outlinedButtonTheme: OutlinedButtonThemeData(style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(56), textStyle: const TextStyle(fontSize: 18))),
-    inputDecorationTheme: const InputDecorationTheme(border: OutlineInputBorder(), filled: true, fillColor: Colors.white),
+    inputDecorationTheme: InputDecorationTheme(border: const OutlineInputBorder(), filled: true, fillColor: dark ? const Color(0xFF1C221C) : Colors.white),
   );
 }
 
+const textSizes = {'s': 0.88, 'm': 1.0, 'l': 1.18, 'x': 1.36};
+
 extension AppContext on BuildContext {
+  bool get dark => Theme.of(this).brightness == Brightness.dark;
+  Color get card => dark ? const Color(0xFF1C221C) : Colors.white;
+  Color get line => dark ? const Color(0xFF3A4339) : const Color(0xFFDDD5C2);
+  Color get tip => dark ? const Color(0xFF2B271B) : const Color(0xFFF1EAD8);
+  Color get warn => dark ? const Color(0xFF38290F) : const Color(0xFFFFF4DF);
+  Color get ink => dark ? const Color(0xFFEEF1EA) : Colors.black87;
+  Color get faint => dark ? const Color(0xFFAAB3A6) : Colors.black54;
+  Color get leaf => dark ? const Color(0xFF8FD6A6) : const Color(0xFF1F6B3A);
+  Color get amber => dark ? const Color(0xFFFFB866) : const Color(0xFFA65300);
+  Color get red => dark ? const Color(0xFFFF9D94) : const Color(0xFFB3261E);
+  Color get earth => dark ? const Color(0xFFD3A67A) : const Color(0xFF8A5A2B);
   TextTheme get text => Theme.of(this).textTheme;
   void toast(String m) => ScaffoldMessenger.of(this)
     ..hideCurrentSnackBar()
@@ -46,8 +60,8 @@ class Panel extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.only(bottom: 12),
         child: Material(
-          color: color ?? Colors.white,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14), side: BorderSide(color: edge ?? const Color(0xFFE3DCCB), width: edge == null ? 1 : 2)),
+          color: color ?? context.card,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14), side: BorderSide(color: edge ?? context.line, width: edge == null ? 1 : 2)),
           clipBehavior: Clip.antiAlias,
           child: InkWell(onTap: onTap, child: Padding(padding: const EdgeInsets.all(16), child: child)),
         ),
@@ -66,8 +80,8 @@ class BigTile extends StatelessWidget {
         selected: selected,
         button: true,
         child: Material(
-          color: selected ? green : Colors.white,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14), side: BorderSide(color: selected ? green : const Color(0xFFCFC6B0), width: 1.5)),
+          color: selected ? green : context.card,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14), side: BorderSide(color: selected ? green : context.line, width: 1.5)),
           clipBehavior: Clip.antiAlias,
           child: InkWell(
             onTap: onTap,
@@ -76,9 +90,9 @@ class BigTile extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.all(8),
                 child: Column(mainAxisAlignment: MainAxisAlignment.center, mainAxisSize: MainAxisSize.min, children: [
-                  Icon(icon, size: 32, color: selected ? Colors.white : green),
+                  Icon(icon, size: 32, color: selected ? Colors.white : context.leaf),
                   const SizedBox(height: 6),
-                  Text(label, textAlign: TextAlign.center, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: selected ? Colors.white : Colors.black87)),
+                  Text(label, textAlign: TextAlign.center, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: selected ? Colors.white : context.ink)),
                 ]),
               ),
             ),
@@ -135,7 +149,7 @@ class SpeakButton extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final d = ref.watch(appProvider).requireValue;
     if (compact) {
-      return IconButton(iconSize: 30, color: green, tooltip: d.t('listen'), onPressed: () => _speak(context, d), icon: const Icon(Icons.volume_up));
+      return IconButton(iconSize: 30, color: context.leaf, tooltip: d.t('listen'), onPressed: () => _speak(context, d), icon: Icon(Icons.volume_up));
     }
     return OutlinedButton.icon(onPressed: () => _speak(context, d), icon: const Icon(Icons.volume_up, size: 28), label: Text(d.t('listen')));
   }
@@ -149,12 +163,12 @@ class SyncBar extends ConsumerWidget {
     final d = ref.watch(appProvider).requireValue;
     final app = ref.read(appProvider.notifier);
     final (icon, color, text) = d.failed > 0
-        ? (Icons.error_outline, red, d.t('rejected', {'n': d.failed}))
+        ? (Icons.error_outline, context.red, d.t('rejected', {'n': d.failed}))
         : !d.online
-            ? (Icons.cloud_off, amber, d.waiting.isEmpty ? d.t('offline') : d.t('pending', {'n': d.waiting.length}))
+            ? (Icons.cloud_off, context.amber, d.waiting.isEmpty ? d.t('offline') : d.t('pending', {'n': d.waiting.length}))
             : d.waiting.isNotEmpty
-                ? (Icons.cloud_upload_outlined, amber, d.t('pending', {'n': d.waiting.length}))
-                : (Icons.cloud_done_outlined, green, d.t('online'));
+                ? (Icons.cloud_upload_outlined, context.amber, d.t('pending', {'n': d.waiting.length}))
+                : (Icons.cloud_done_outlined, context.leaf, d.t('online'));
     return Material(
       color: color.withValues(alpha: 0.1),
       child: InkWell(
@@ -234,7 +248,7 @@ class StoredPhoto extends ConsumerWidget {
     return ClipRRect(
       borderRadius: BorderRadius.circular(10),
       child: bytes == null
-          ? Container(width: size, height: size ?? 180, color: const Color(0xFFE9E2D0), child: const Icon(Icons.image_outlined, color: soil))
+          ? Container(width: size, height: size ?? 180, color: context.tip, child: Icon(Icons.image_outlined, color: context.earth))
           : Image.memory(bytes, width: size ?? double.infinity, height: size ?? 260, fit: BoxFit.cover, cacheWidth: size == null ? 1000 : 250),
     );
   }

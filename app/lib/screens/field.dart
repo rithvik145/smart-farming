@@ -87,7 +87,7 @@ class FieldScreen extends ConsumerWidget {
       const SizedBox(height: 8),
       if (a == null) Panel(child: Text(d.t('advice_wait'), style: context.text.bodyLarge)),
       if (a != null && a['date'] != isoDate(DateTime.now()))
-        Panel(color: const Color(0xFFFFF4DF), child: Text(d.t('old_advice', {'date': niceDate(d.lang, a['date'])}))),
+        Panel(color: context.warn, child: Text(d.t('old_advice', {'date': niceDate(d.lang, a['date'])}))),
       for (final i in items) AdviceCard(i, cycle: c),
       if (a?['forecast'] != null) _Forecast(d, (a!['forecast'] as List).cast<Doc>()),
       const SizedBox(height: 12),
@@ -126,7 +126,7 @@ class AdviceCard extends ConsumerWidget {
     final urgent = item['urgent'] == true;
     final today = isoDate(DateTime.now());
     return Panel(
-      edge: urgent ? amber : null,
+      edge: urgent ? context.amber : null,
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Icon(_icons[item['kind']], size: 38, color: urgent ? amber : green),
         const SizedBox(width: 14),
@@ -165,7 +165,7 @@ class _Forecast extends StatelessWidget {
                 width: 84,
                 margin: const EdgeInsets.only(right: 8, bottom: 8),
                 padding: const EdgeInsets.symmetric(vertical: 10),
-                decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(12), border: Border.all(color: const Color(0xFFE3DCCB))),
+                decoration: BoxDecoration(color: context.card, borderRadius: BorderRadius.circular(12), border: Border.all(color: context.line)),
                 child: Column(children: [
                   Text(niceDate(d.lang, x['date']), textAlign: TextAlign.center),
                   Icon((x['rain'] as num) >= 2 ? Icons.cloudy_snowing : Icons.wb_sunny, color: (x['rain'] as num) >= 2 ? Colors.blue.shade700 : Colors.orange.shade700, size: 32),

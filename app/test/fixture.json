@@ -1,0 +1,2707 @@
+{
+"rec": {
+"crops": [
+{
+"crop": "finger_millet",
+"group": "cereal",
+"perennial": false,
+"plant_in": [
+"kharif",
+"rabi"
+],
+"score": 96,
+"good": [
+"ph",
+"temperature",
+"water",
+"soil"
+],
+"weak": [],
+"days": 115,
+"water_mm": 400,
+"cost": "low",
+"yield_kg_acre": [
+810.0,
+1420.0
+]
+},
+{
+"crop": "sweet_potato",
+"group": "vegetable",
+"perennial": false,
+"plant_in": [
+"kharif",
+"rabi"
+],
+"score": 96,
+"good": [
+"ph",
+"temperature",
+"water",
+"soil"
+],
+"weak": [],
+"days": 115,
+"water_mm": 450,
+"cost": "low",
+"yield_kg_acre": [
+6070.0,
+10120.0
+]
+},
+{
+"crop": "horse_gram",
+"group": "pulse",
+"perennial": false,
+"plant_in": [
+"kharif",
+"rabi"
+],
+"score": 93,
+"good": [
+"temperature",
+"water",
+"soil"
+],
+"weak": [],
+"days": 110,
+"water_mm": 260,
+"cost": "low",
+"yield_kg_acre": [
+200.0,
+400.0
+]
+},
+{
+"crop": "amaranth",
+"group": "vegetable",
+"perennial": false,
+"plant_in": [
+"kharif",
+"rabi",
+"zaid"
+],
+"score": 92,
+"good": [
+"temperature",
+"water",
+"soil"
+],
+"weak": [],
+"days": 40,
+"water_mm": 230,
+"cost": "low",
+"yield_kg_acre": [
+3240.0,
+5670.0
+]
+},
+{
+"crop": "maize",
+"group": "cereal",
+"perennial": false,
+"plant_in": [
+"kharif",
+"rabi",
+"zaid"
+],
+"score": 86,
+"good": [
+"temperature",
+"water",
+"soil"
+],
+"weak": [
+"nutrients"
+],
+"days": 105,
+"water_mm": 550,
+"cost": "medium",
+"yield_kg_acre": [
+1620.0,
+2830.0
+]
+}
+],
+"groups": {
+"cereal": [
+{
+"crop": "finger_millet",
+"group": "cereal",
+"perennial": false,
+"plant_in": [
+"kharif",
+"rabi"
+],
+"score": 96,
+"good": [
+"ph",
+"temperature",
+"water",
+"soil"
+],
+"weak": [],
+"days": 115,
+"water_mm": 400,
+"cost": "low",
+"yield_kg_acre": [
+810.0,
+1420.0
+]
+},
+{
+"crop": "maize",
+"group": "cereal",
+"perennial": false,
+"plant_in": [
+"kharif",
+"rabi",
+"zaid"
+],
+"score": 86,
+"good": [
+"temperature",
+"water",
+"soil"
+],
+"weak": [
+"nutrients"
+],
+"days": 105,
+"water_mm": 550,
+"cost": "medium",
+"yield_kg_acre": [
+1620.0,
+2830.0
+]
+},
+{
+"crop": "sorghum",
+"group": "cereal",
+"perennial": false,
+"plant_in": [
+"kharif",
+"rabi"
+],
+"score": 84,
+"good": [
+"temperature",
+"water",
+"soil"
+],
+"weak": [
+"ph"
+],
+"days": 110,
+"water_mm": 450,
+"cost": "low",
+"yield_kg_acre": [
+810.0,
+1620.0
+]
+},
+{
+"crop": "wheat",
+"group": "cereal",
+"perennial": false,
+"plant_in": [
+"rabi"
+],
+"score": 77,
+"good": [
+"temperature",
+"water"
+],
+"weak": [
+"ph",
+"nutrients",
+"soil"
+],
+"days": 120,
+"water_mm": 450,
+"cost": "medium",
+"yield_kg_acre": [
+1210.0,
+2020.0
+]
+},
+{
+"crop": "rice",
+"group": "cereal",
+"perennial": false,
+"plant_in": [
+"kharif",
+"rabi"
+],
+"score": 72,
+"good": [
+"temperature"
+],
+"weak": [
+"nutrients",
+"water",
+"soil"
+],
+"days": 125,
+"water_mm": 1200,
+"cost": "high",
+"yield_kg_acre": [
+1420.0,
+2430.0
+]
+},
+{
+"crop": "barley",
+"group": "cereal",
+"perennial": false,
+"plant_in": [
+"rabi"
+],
+"score": 52,
+"good": [
+"water"
+],
+"weak": [
+"ph",
+"soil"
+],
+"days": 115,
+"water_mm": 320,
+"cost": "low",
+"yield_kg_acre": [
+1010.0,
+1620.0
+]
+}
+],
+"pulse": [
+{
+"crop": "horse_gram",
+"group": "pulse",
+"perennial": false,
+"plant_in": [
+"kharif",
+"rabi"
+],
+"score": 93,
+"good": [
+"temperature",
+"water",
+"soil"
+],
+"weak": [],
+"days": 110,
+"water_mm": 260,
+"cost": "low",
+"yield_kg_acre": [
+200.0,
+400.0
+]
+},
+{
+"crop": "kidney_bean",
+"group": "pulse",
+"perennial": false,
+"plant_in": [
+"rabi"
+],
+"score": 85,
+"good": [
+"temperature",
+"water"
+],
+"weak": [
+"soil"
+],
+"days": 115,
+"water_mm": 400,
+"cost": "medium",
+"yield_kg_acre": [
+490.0,
+810.0
+]
+},
+{
+"crop": "black_gram",
+"group": "pulse",
+"perennial": false,
+"plant_in": [
+"kharif",
+"rabi",
+"zaid"
+],
+"score": 80,
+"good": [
+"temperature",
+"water"
+],
+"weak": [
+"ph",
+"soil"
+],
+"days": 75,
+"water_mm": 300,
+"cost": "low",
+"yield_kg_acre": [
+280.0,
+530.0
+]
+},
+{
+"crop": "chickpea",
+"group": "pulse",
+"perennial": false,
+"plant_in": [
+"rabi"
+],
+"score": 80,
+"good": [
+"temperature",
+"water"
+],
+"weak": [
+"ph",
+"soil"
+],
+"days": 110,
+"water_mm": 280,
+"cost": "low",
+"yield_kg_acre": [
+490.0,
+890.0
+]
+},
+{
+"crop": "lentil",
+"group": "pulse",
+"perennial": false,
+"plant_in": [
+"rabi"
+],
+"score": 79,
+"good": [
+"temperature",
+"water"
+],
+"weak": [
+"ph",
+"soil"
+],
+"days": 115,
+"water_mm": 280,
+"cost": "low",
+"yield_kg_acre": [
+360.0,
+650.0
+]
+},
+{
+"crop": "green_gram",
+"group": "pulse",
+"perennial": false,
+"plant_in": [
+"kharif",
+"rabi",
+"zaid"
+],
+"score": 78,
+"good": [
+"temperature",
+"water",
+"soil"
+],
+"weak": [
+"ph"
+],
+"days": 68,
+"water_mm": 300,
+"cost": "low",
+"yield_kg_acre": [
+280.0,
+530.0
+]
+},
+{
+"crop": "pea",
+"group": "pulse",
+"perennial": false,
+"plant_in": [
+"rabi"
+],
+"score": 70,
+"good": [
+"water"
+],
+"weak": [
+"ph",
+"temperature",
+"soil"
+],
+"days": 100,
+"water_mm": 350,
+"cost": "medium",
+"yield_kg_acre": [
+2430.0,
+4050.0
+]
+}
+],
+"oilseed": [
+{
+"crop": "linseed",
+"group": "oilseed",
+"perennial": false,
+"plant_in": [
+"rabi"
+],
+"score": 86,
+"good": [
+"temperature",
+"water"
+],
+"weak": [
+"soil"
+],
+"days": 125,
+"water_mm": 300,
+"cost": "low",
+"yield_kg_acre": [
+320.0,
+570.0
+]
+},
+{
+"crop": "groundnut",
+"group": "oilseed",
+"perennial": false,
+"plant_in": [
+"kharif",
+"rabi",
+"zaid"
+],
+"score": 85,
+"good": [
+"temperature",
+"water",
+"soil"
+],
+"weak": [
+"ph"
+],
+"days": 115,
+"water_mm": 500,
+"cost": "medium",
+"yield_kg_acre": [
+610.0,
+1210.0
+]
+},
+{
+"crop": "sunflower",
+"group": "oilseed",
+"perennial": false,
+"plant_in": [
+"kharif",
+"rabi",
+"zaid"
+],
+"score": 84,
+"good": [
+"temperature",
+"water",
+"soil"
+],
+"weak": [
+"ph"
+],
+"days": 95,
+"water_mm": 500,
+"cost": "medium",
+"yield_kg_acre": [
+490.0,
+890.0
+]
+},
+{
+"crop": "safflower",
+"group": "oilseed",
+"perennial": false,
+"plant_in": [
+"rabi"
+],
+"score": 80,
+"good": [
+"temperature",
+"water"
+],
+"weak": [
+"ph",
+"soil"
+],
+"days": 130,
+"water_mm": 300,
+"cost": "low",
+"yield_kg_acre": [
+320.0,
+610.0
+]
+},
+{
+"crop": "mustard",
+"group": "oilseed",
+"perennial": false,
+"plant_in": [
+"rabi"
+],
+"score": 78,
+"good": [
+"temperature",
+"water"
+],
+"weak": [
+"ph",
+"soil"
+],
+"days": 115,
+"water_mm": 300,
+"cost": "low",
+"yield_kg_acre": [
+490.0,
+890.0
+]
+}
+],
+"vegetable": [
+{
+"crop": "sweet_potato",
+"group": "vegetable",
+"perennial": false,
+"plant_in": [
+"kharif",
+"rabi"
+],
+"score": 96,
+"good": [
+"ph",
+"temperature",
+"water",
+"soil"
+],
+"weak": [],
+"days": 115,
+"water_mm": 450,
+"cost": "low",
+"yield_kg_acre": [
+6070.0,
+10120.0
+]
+},
+{
+"crop": "amaranth",
+"group": "vegetable",
+"perennial": false,
+"plant_in": [
+"kharif",
+"rabi",
+"zaid"
+],
+"score": 92,
+"good": [
+"temperature",
+"water",
+"soil"
+],
+"weak": [],
+"days": 40,
+"water_mm": 230,
+"cost": "low",
+"yield_kg_acre": [
+3240.0,
+5670.0
+]
+},
+{
+"crop": "french_bean",
+"group": "vegetable",
+"perennial": false,
+"plant_in": [
+"rabi"
+],
+"score": 91,
+"good": [
+"temperature",
+"water",
+"soil"
+],
+"weak": [],
+"days": 65,
+"water_mm": 330,
+"cost": "medium",
+"yield_kg_acre": [
+3240.0,
+4860.0
+]
+},
+{
+"crop": "brinjal",
+"group": "vegetable",
+"perennial": false,
+"plant_in": [
+"kharif",
+"rabi",
+"zaid"
+],
+"score": 86,
+"good": [
+"temperature",
+"water",
+"soil"
+],
+"weak": [
+"nutrients"
+],
+"days": 140,
+"water_mm": 600,
+"cost": "medium",
+"yield_kg_acre": [
+10120.0,
+16190.0
+]
+},
+{
+"crop": "potato",
+"group": "vegetable",
+"perennial": false,
+"plant_in": [
+"rabi"
+],
+"score": 86,
+"good": [
+"ph",
+"water"
+],
+"weak": [
+"nutrients",
+"soil"
+],
+"days": 100,
+"water_mm": 500,
+"cost": "high",
+"yield_kg_acre": [
+8090.0,
+12140.0
+]
+},
+{
+"crop": "capsicum",
+"group": "vegetable",
+"perennial": false,
+"plant_in": [
+"kharif",
+"rabi"
+],
+"score": 83,
+"good": [
+"temperature",
+"water",
+"soil"
+],
+"weak": [
+"ph",
+"nutrients"
+],
+"days": 130,
+"water_mm": 600,
+"cost": "high",
+"yield_kg_acre": [
+6070.0,
+12140.0
+]
+},
+{
+"crop": "drumstick",
+"group": "vegetable",
+"perennial": true,
+"plant_in": [
+"kharif"
+],
+"score": 83,
+"good": [
+"temperature",
+"water",
+"soil"
+],
+"weak": [
+"ph"
+],
+"days": 255,
+"water_mm": 700,
+"cost": "medium",
+"yield_kg_acre": [
+10120.0,
+18210.0
+]
+},
+{
+"crop": "onion",
+"group": "vegetable",
+"perennial": false,
+"plant_in": [
+"kharif",
+"rabi"
+],
+"score": 83,
+"good": [
+"temperature",
+"water",
+"soil"
+],
+"weak": [
+"ph"
+],
+"days": 120,
+"water_mm": 450,
+"cost": "high",
+"yield_kg_acre": [
+7280.0,
+12140.0
+]
+},
+{
+"crop": "tomato",
+"group": "vegetable",
+"perennial": false,
+"plant_in": [
+"kharif",
+"rabi",
+"zaid"
+],
+"score": 83,
+"good": [
+"temperature",
+"water",
+"soil"
+],
+"weak": [
+"ph",
+"nutrients"
+],
+"days": 125,
+"water_mm": 600,
+"cost": "high",
+"yield_kg_acre": [
+10120.0,
+18210.0
+]
+},
+{
+"crop": "radish",
+"group": "vegetable",
+"perennial": false,
+"plant_in": [
+"kharif",
+"rabi",
+"zaid"
+],
+"score": 82,
+"good": [
+"temperature",
+"water"
+],
+"weak": [
+"soil"
+],
+"days": 48,
+"water_mm": 250,
+"cost": "low",
+"yield_kg_acre": [
+6070.0,
+10120.0
+]
+},
+{
+"crop": "spinach",
+"group": "vegetable",
+"perennial": false,
+"plant_in": [
+"kharif",
+"rabi",
+"zaid"
+],
+"score": 79,
+"good": [
+"temperature",
+"water"
+],
+"weak": [
+"ph",
+"soil"
+],
+"days": 45,
+"water_mm": 250,
+"cost": "low",
+"yield_kg_acre": [
+3240.0,
+5670.0
+]
+},
+{
+"crop": "beetroot",
+"group": "vegetable",
+"perennial": false,
+"plant_in": [
+"rabi"
+],
+"score": 78,
+"good": [
+"temperature",
+"water"
+],
+"weak": [
+"ph",
+"soil"
+],
+"days": 85,
+"water_mm": 380,
+"cost": "medium",
+"yield_kg_acre": [
+7280.0,
+11330.0
+]
+},
+{
+"crop": "carrot",
+"group": "vegetable",
+"perennial": false,
+"plant_in": [
+"rabi"
+],
+"score": 78,
+"good": [
+"water"
+],
+"weak": [
+"soil"
+],
+"days": 100,
+"water_mm": 400,
+"cost": "medium",
+"yield_kg_acre": [
+8090.0,
+12140.0
+]
+},
+{
+"crop": "cabbage",
+"group": "vegetable",
+"perennial": false,
+"plant_in": [
+"rabi"
+],
+"score": 77,
+"good": [
+"water"
+],
+"weak": [
+"nutrients",
+"soil"
+],
+"days": 95,
+"water_mm": 400,
+"cost": "medium",
+"yield_kg_acre": [
+10120.0,
+16190.0
+]
+},
+{
+"crop": "cauliflower",
+"group": "vegetable",
+"perennial": false,
+"plant_in": [
+"rabi"
+],
+"score": 74,
+"good": [
+"water"
+],
+"weak": [
+"ph",
+"nutrients",
+"soil"
+],
+"days": 100,
+"water_mm": 420,
+"cost": "medium",
+"yield_kg_acre": [
+6070.0,
+10120.0
+]
+},
+{
+"crop": "lettuce",
+"group": "vegetable",
+"perennial": false,
+"plant_in": [
+"rabi"
+],
+"score": 70,
+"good": [
+"water"
+],
+"weak": [
+"ph",
+"temperature",
+"soil"
+],
+"days": 60,
+"water_mm": 280,
+"cost": "medium",
+"yield_kg_acre": [
+4050.0,
+6480.0
+]
+},
+{
+"crop": "broccoli",
+"group": "vegetable",
+"perennial": false,
+"plant_in": [
+"rabi"
+],
+"score": 69,
+"good": [
+"water"
+],
+"weak": [
+"ph",
+"nutrients",
+"temperature",
+"soil"
+],
+"days": 90,
+"water_mm": 420,
+"cost": "high",
+"yield_kg_acre": [
+3240.0,
+5670.0
+]
+}
+],
+"fruit": [
+{
+"crop": "guava",
+"group": "fruit",
+"perennial": true,
+"plant_in": [
+"kharif"
+],
+"score": 95,
+"good": [
+"ph",
+"temperature",
+"water",
+"soil"
+],
+"weak": [],
+"days": 912,
+"water_mm": 900,
+"cost": "medium",
+"yield_kg_acre": [
+6070.0,
+10120.0
+]
+},
+{
+"crop": "jackfruit",
+"group": "fruit",
+"perennial": true,
+"plant_in": [
+"kharif"
+],
+"score": 95,
+"good": [
+"ph",
+"temperature",
+"water",
+"soil"
+],
+"weak": [],
+"days": 2190,
+"water_mm": 1400,
+"cost": "low",
+"yield_kg_acre": [
+10120.0,
+18210.0
+]
+},
+{
+"crop": "pineapple",
+"group": "fruit",
+"perennial": true,
+"plant_in": [
+"kharif"
+],
+"score": 95,
+"good": [
+"ph",
+"temperature",
+"water",
+"soil"
+],
+"weak": [],
+"days": 584,
+"water_mm": 1400,
+"cost": "high",
+"yield_kg_acre": [
+14160.0,
+24280.0
+]
+},
+{
+"crop": "dragon_fruit",
+"group": "fruit",
+"perennial": true,
+"plant_in": [
+"kharif"
+],
+"score": 91,
+"good": [
+"temperature",
+"water",
+"soil"
+],
+"weak": [],
+"days": 620,
+"water_mm": 600,
+"cost": "high",
+"yield_kg_acre": [
+4050.0,
+8090.0
+]
+},
+{
+"crop": "lemon",
+"group": "fruit",
+"perennial": true,
+"plant_in": [
+"kharif"
+],
+"score": 91,
+"good": [
+"temperature",
+"water",
+"soil"
+],
+"weak": [],
+"days": 1095,
+"water_mm": 900,
+"cost": "medium",
+"yield_kg_acre": [
+4050.0,
+8090.0
+]
+},
+{
+"crop": "mango",
+"group": "fruit",
+"perennial": true,
+"plant_in": [
+"kharif"
+],
+"score": 91,
+"good": [
+"temperature",
+"water",
+"soil"
+],
+"weak": [],
+"days": 1460,
+"water_mm": 900,
+"cost": "medium",
+"yield_kg_acre": [
+2830.0,
+4860.0
+]
+},
+{
+"crop": "avocado",
+"group": "fruit",
+"perennial": true,
+"plant_in": [
+"kharif"
+],
+"score": 89,
+"good": [
+"temperature",
+"water",
+"soil"
+],
+"weak": [],
+"days": 1642,
+"water_mm": 1200,
+"cost": "high",
+"yield_kg_acre": [
+2430.0,
+4860.0
+]
+},
+{
+"crop": "custard_apple",
+"group": "fruit",
+"perennial": true,
+"plant_in": [
+"kharif"
+],
+"score": 86,
+"good": [
+"temperature",
+"water",
+"soil"
+],
+"weak": [],
+"days": 1278,
+"water_mm": 650,
+"cost": "low",
+"yield_kg_acre": [
+2020.0,
+3640.0
+]
+},
+{
+"crop": "sweet_orange",
+"group": "fruit",
+"perennial": true,
+"plant_in": [
+"kharif"
+],
+"score": 86,
+"good": [
+"temperature",
+"water",
+"soil"
+],
+"weak": [],
+"days": 1460,
+"water_mm": 1000,
+"cost": "high",
+"yield_kg_acre": [
+4860.0,
+8900.0
+]
+},
+{
+"crop": "litchi",
+"group": "fruit",
+"perennial": true,
+"plant_in": [
+"kharif"
+],
+"score": 85,
+"good": [
+"temperature",
+"water"
+],
+"weak": [
+"soil"
+],
+"days": 2190,
+"water_mm": 1300,
+"cost": "high",
+"yield_kg_acre": [
+2430.0,
+4860.0
+]
+},
+{
+"crop": "amla",
+"group": "fruit",
+"perennial": true,
+"plant_in": [
+"kharif"
+],
+"score": 83,
+"good": [
+"temperature",
+"water",
+"soil"
+],
+"weak": [
+"ph"
+],
+"days": 1642,
+"water_mm": 650,
+"cost": "low",
+"yield_kg_acre": [
+3240.0,
+6070.0
+]
+},
+{
+"crop": "pomegranate",
+"group": "fruit",
+"perennial": true,
+"plant_in": [
+"kharif"
+],
+"score": 83,
+"good": [
+"temperature",
+"water",
+"soil"
+],
+"weak": [
+"ph"
+],
+"days": 912,
+"water_mm": 650,
+"cost": "high",
+"yield_kg_acre": [
+4050.0,
+7280.0
+]
+},
+{
+"crop": "sapota",
+"group": "fruit",
+"perennial": true,
+"plant_in": [
+"kharif"
+],
+"score": 83,
+"good": [
+"temperature",
+"water",
+"soil"
+],
+"weak": [
+"ph"
+],
+"days": 1460,
+"water_mm": 1000,
+"cost": "medium",
+"yield_kg_acre": [
+4860.0,
+8900.0
+]
+},
+{
+"crop": "ber",
+"group": "fruit",
+"perennial": true,
+"plant_in": [
+"kharif"
+],
+"score": 82,
+"good": [
+"temperature",
+"water",
+"soil"
+],
+"weak": [
+"ph"
+],
+"days": 912,
+"water_mm": 450,
+"cost": "low",
+"yield_kg_acre": [
+3240.0,
+6070.0
+]
+},
+{
+"crop": "watermelon",
+"group": "fruit",
+"perennial": false,
+"plant_in": [
+"rabi",
+"zaid"
+],
+"score": 81,
+"good": [
+"temperature",
+"water"
+],
+"weak": [
+"soil"
+],
+"days": 90,
+"water_mm": 420,
+"cost": "medium",
+"yield_kg_acre": [
+10120.0,
+18210.0
+]
+},
+{
+"crop": "strawberry",
+"group": "fruit",
+"perennial": false,
+"plant_in": [
+"rabi"
+],
+"score": 79,
+"good": [
+"water"
+],
+"weak": [
+"nutrients",
+"soil"
+],
+"days": 130,
+"water_mm": 450,
+"cost": "high",
+"yield_kg_acre": [
+3240.0,
+7280.0
+]
+},
+{
+"crop": "banana",
+"group": "fruit",
+"perennial": true,
+"plant_in": [
+"kharif"
+],
+"score": 78,
+"good": [
+"temperature",
+"water"
+],
+"weak": [
+"ph",
+"soil"
+],
+"days": 365,
+"water_mm": 1700,
+"cost": "high",
+"yield_kg_acre": [
+14160.0,
+24280.0
+]
+},
+{
+"crop": "jamun",
+"group": "fruit",
+"perennial": true,
+"plant_in": [
+"kharif"
+],
+"score": 78,
+"good": [
+"temperature",
+"water"
+],
+"weak": [
+"ph",
+"soil"
+],
+"days": 2190,
+"water_mm": 900,
+"cost": "low",
+"yield_kg_acre": [
+2430.0,
+4860.0
+]
+},
+{
+"crop": "muskmelon",
+"group": "fruit",
+"perennial": false,
+"plant_in": [
+"rabi",
+"zaid"
+],
+"score": 78,
+"good": [
+"temperature",
+"water"
+],
+"weak": [
+"ph",
+"soil"
+],
+"days": 90,
+"water_mm": 400,
+"cost": "medium",
+"yield_kg_acre": [
+6070.0,
+10120.0
+]
+},
+{
+"crop": "papaya",
+"group": "fruit",
+"perennial": true,
+"plant_in": [
+"kharif",
+"zaid"
+],
+"score": 78,
+"good": [
+"temperature",
+"water"
+],
+"weak": [
+"ph",
+"soil"
+],
+"days": 328,
+"water_mm": 1200,
+"cost": "high",
+"yield_kg_acre": [
+16190.0,
+30350.0
+]
+},
+{
+"crop": "fig",
+"group": "fruit",
+"perennial": true,
+"plant_in": [
+"rabi"
+],
+"score": 76,
+"good": [
+"temperature",
+"water",
+"soil"
+],
+"weak": [
+"ph"
+],
+"days": 730,
+"water_mm": 650,
+"cost": "medium",
+"yield_kg_acre": [
+3240.0,
+5670.0
+]
+},
+{
+"crop": "grapes",
+"group": "fruit",
+"perennial": true,
+"plant_in": [
+"rabi"
+],
+"score": 76,
+"good": [
+"temperature",
+"water",
+"soil"
+],
+"weak": [
+"ph"
+],
+"days": 730,
+"water_mm": 750,
+"cost": "high",
+"yield_kg_acre": [
+7280.0,
+12140.0
+]
+},
+{
+"crop": "peach",
+"group": "fruit",
+"perennial": true,
+"plant_in": [
+"rabi"
+],
+"score": 36,
+"good": [
+"water"
+],
+"weak": [
+"temperature",
+"soil"
+],
+"days": 1095,
+"water_mm": 850,
+"cost": "high",
+"yield_kg_acre": [
+3240.0,
+6070.0
+]
+},
+{
+"crop": "apple",
+"group": "fruit",
+"perennial": true,
+"plant_in": [
+"rabi"
+],
+"score": 32,
+"good": [
+"water"
+],
+"weak": [
+"temperature",
+"soil"
+],
+"days": 1825,
+"water_mm": 900,
+"cost": "high",
+"yield_kg_acre": [
+3240.0,
+8090.0
+]
+},
+{
+"crop": "pear",
+"group": "fruit",
+"perennial": true,
+"plant_in": [
+"rabi"
+],
+"score": 30,
+"good": [
+"water"
+],
+"weak": [
+"temperature",
+"soil"
+],
+"days": 1825,
+"water_mm": 900,
+"cost": "high",
+"yield_kg_acre": [
+4050.0,
+8090.0
+]
+}
+],
+"spice": [
+{
+"crop": "chilli",
+"group": "spice",
+"perennial": false,
+"plant_in": [
+"kharif",
+"rabi"
+],
+"score": 82,
+"good": [
+"temperature",
+"water",
+"soil"
+],
+"weak": [
+"ph",
+"nutrients"
+],
+"days": 160,
+"water_mm": 700,
+"cost": "high",
+"yield_kg_acre": [
+810.0,
+1620.0
+]
+},
+{
+"crop": "fenugreek",
+"group": "spice",
+"perennial": false,
+"plant_in": [
+"rabi"
+],
+"score": 80,
+"good": [
+"temperature",
+"water"
+],
+"weak": [
+"ph",
+"soil"
+],
+"days": 110,
+"water_mm": 280,
+"cost": "low",
+"yield_kg_acre": [
+400.0,
+730.0
+]
+},
+{
+"crop": "coriander",
+"group": "spice",
+"perennial": false,
+"plant_in": [
+"rabi"
+],
+"score": 78,
+"good": [
+"temperature",
+"water",
+"soil"
+],
+"weak": [
+"ph"
+],
+"days": 105,
+"water_mm": 280,
+"cost": "low",
+"yield_kg_acre": [
+320.0,
+650.0
+]
+},
+{
+"crop": "garlic",
+"group": "spice",
+"perennial": false,
+"plant_in": [
+"rabi"
+],
+"score": 75,
+"good": [
+"water"
+],
+"weak": [
+"ph",
+"soil"
+],
+"days": 135,
+"water_mm": 430,
+"cost": "high",
+"yield_kg_acre": [
+2430.0,
+4860.0
+]
+},
+{
+"crop": "black_pepper",
+"group": "spice",
+"perennial": true,
+"plant_in": [
+"kharif"
+],
+"score": 72,
+"good": [
+"ph",
+"temperature",
+"soil"
+],
+"weak": [
+"water"
+],
+"days": 1278,
+"water_mm": 2000,
+"cost": "high",
+"yield_kg_acre": [
+240.0,
+810.0
+]
+},
+{
+"crop": "cardamom",
+"group": "spice",
+"perennial": true,
+"plant_in": [
+"kharif"
+],
+"score": 63,
+"good": [
+"ph"
+],
+"weak": [
+"water",
+"soil"
+],
+"days": 912,
+"water_mm": 2000,
+"cost": "high",
+"yield_kg_acre": [
+80.0,
+200.0
+]
+},
+{
+"crop": "cumin",
+"group": "spice",
+"perennial": false,
+"plant_in": [
+"rabi"
+],
+"score": 56,
+"good": [
+"temperature",
+"water"
+],
+"weak": [
+"ph",
+"soil"
+],
+"days": 110,
+"water_mm": 250,
+"cost": "medium",
+"yield_kg_acre": [
+160.0,
+360.0
+]
+},
+{
+"crop": "fennel",
+"group": "spice",
+"perennial": false,
+"plant_in": [
+"rabi"
+],
+"score": 56,
+"good": [
+"temperature",
+"water"
+],
+"weak": [
+"ph",
+"soil"
+],
+"days": 170,
+"water_mm": 400,
+"cost": "medium",
+"yield_kg_acre": [
+490.0,
+890.0
+]
+}
+],
+"cash": [
+{
+"crop": "mulberry",
+"group": "cash",
+"perennial": true,
+"plant_in": [
+"kharif"
+],
+"score": 76,
+"good": [
+"temperature",
+"water",
+"soil"
+],
+"weak": [
+"ph"
+],
+"days": 219,
+"water_mm": 1000,
+"cost": "medium",
+"yield_kg_acre": [
+10120.0,
+18210.0
+]
+},
+{
+"crop": "sugarcane",
+"group": "cash",
+"perennial": false,
+"plant_in": [
+"kharif",
+"rabi",
+"zaid"
+],
+"score": 50,
+"good": [
+"temperature"
+],
+"weak": [
+"ph",
+"nutrients",
+"water",
+"soil"
+],
+"days": 365,
+"water_mm": 1900,
+"cost": "high",
+"yield_kg_acre": [
+28330.0,
+44520.0
+]
+}
+],
+"plantation": [
+{
+"crop": "arecanut",
+"group": "plantation",
+"perennial": true,
+"plant_in": [
+"kharif"
+],
+"score": 95,
+"good": [
+"ph",
+"temperature",
+"water",
+"soil"
+],
+"weak": [],
+"days": 2008,
+"water_mm": 1800,
+"cost": "high",
+"yield_kg_acre": [
+610.0,
+1210.0
+]
+},
+{
+"crop": "cashew",
+"group": "plantation",
+"perennial": true,
+"plant_in": [
+"kharif"
+],
+"score": 95,
+"good": [
+"ph",
+"temperature",
+"water",
+"soil"
+],
+"weak": [],
+"days": 1278,
+"water_mm": 900,
+"cost": "low",
+"yield_kg_acre": [
+320.0,
+810.0
+]
+},
+{
+"crop": "coconut",
+"group": "plantation",
+"perennial": true,
+"plant_in": [
+"kharif"
+],
+"score": 95,
+"good": [
+"ph",
+"temperature",
+"water",
+"soil"
+],
+"weak": [],
+"days": 1825,
+"water_mm": 1500,
+"cost": "medium",
+"yield_kg_acre": [
+4050.0,
+7280.0
+]
+},
+{
+"crop": "oil_palm",
+"group": "plantation",
+"perennial": true,
+"plant_in": [
+"kharif"
+],
+"score": 90,
+"good": [
+"ph",
+"temperature",
+"water"
+],
+"weak": [
+"soil"
+],
+"days": 1278,
+"water_mm": 1800,
+"cost": "high",
+"yield_kg_acre": [
+6070.0,
+10120.0
+]
+},
+{
+"crop": "cocoa",
+"group": "plantation",
+"perennial": true,
+"plant_in": [
+"kharif"
+],
+"score": 85,
+"good": [
+"temperature",
+"water"
+],
+"weak": [
+"soil"
+],
+"days": 1278,
+"water_mm": 1600,
+"cost": "medium",
+"yield_kg_acre": [
+320.0,
+730.0
+]
+},
+{
+"crop": "coffee",
+"group": "plantation",
+"perennial": true,
+"plant_in": [
+"kharif"
+],
+"score": 79,
+"good": [
+"ph",
+"temperature",
+"soil"
+],
+"weak": [
+"water"
+],
+"days": 1278,
+"water_mm": 1600,
+"cost": "high",
+"yield_kg_acre": [
+280.0,
+650.0
+]
+},
+{
+"crop": "tea",
+"group": "plantation",
+"perennial": true,
+"plant_in": [
+"kharif"
+],
+"score": 79,
+"good": [
+"ph",
+"temperature",
+"soil"
+],
+"weak": [
+"water"
+],
+"days": 1095,
+"water_mm": 1700,
+"cost": "high",
+"yield_kg_acre": [
+730.0,
+1210.0
+]
+},
+{
+"crop": "rubber",
+"group": "plantation",
+"perennial": true,
+"plant_in": [
+"kharif"
+],
+"score": 72,
+"good": [
+"ph",
+"temperature",
+"soil"
+],
+"weak": [
+"water"
+],
+"days": 2555,
+"water_mm": 2000,
+"cost": "high",
+"yield_kg_acre": [
+490.0,
+810.0
+]
+}
+],
+"flower": [
+{
+"crop": "chrysanthemum",
+"group": "flower",
+"perennial": false,
+"plant_in": [
+"kharif",
+"rabi"
+],
+"score": 83,
+"good": [
+"temperature",
+"water",
+"soil"
+],
+"weak": [
+"ph",
+"nutrients"
+],
+"days": 150,
+"water_mm": 550,
+"cost": "high",
+"yield_kg_acre": [
+4050.0,
+6480.0
+]
+},
+{
+"crop": "jasmine",
+"group": "flower",
+"perennial": true,
+"plant_in": [
+"kharif"
+],
+"score": 83,
+"good": [
+"temperature",
+"water",
+"soil"
+],
+"weak": [
+"ph"
+],
+"days": 292,
+"water_mm": 900,
+"cost": "high",
+"yield_kg_acre": [
+2430.0,
+4050.0
+]
+},
+{
+"crop": "marigold",
+"group": "flower",
+"perennial": false,
+"plant_in": [
+"kharif",
+"rabi",
+"zaid"
+],
+"score": 83,
+"good": [
+"temperature",
+"water",
+"soil"
+],
+"weak": [
+"ph",
+"nutrients"
+],
+"days": 110,
+"water_mm": 400,
+"cost": "medium",
+"yield_kg_acre": [
+4050.0,
+7280.0
+]
+},
+{
+"crop": "rose",
+"group": "flower",
+"perennial": true,
+"plant_in": [
+"kharif"
+],
+"score": 83,
+"good": [
+"temperature",
+"water",
+"soil"
+],
+"weak": [
+"ph"
+],
+"days": 182,
+"water_mm": 1000,
+"cost": "high",
+"yield_kg_acre": [
+2020.0,
+4050.0
+]
+},
+{
+"crop": "tuberose",
+"group": "flower",
+"perennial": true,
+"plant_in": [
+"zaid"
+],
+"score": 66,
+"good": [
+"temperature",
+"water"
+],
+"weak": [
+"ph",
+"soil"
+],
+"days": 146,
+"water_mm": 800,
+"cost": "medium",
+"yield_kg_acre": [
+3240.0,
+5670.0
+]
+}
+],
+"fodder": [
+{
+"crop": "napier_grass",
+"group": "fodder",
+"perennial": true,
+"plant_in": [
+"kharif"
+],
+"score": 91,
+"good": [
+"temperature",
+"water",
+"soil"
+],
+"weak": [],
+"days": 91,
+"water_mm": 1200,
+"cost": "low",
+"yield_kg_acre": [
+60700.0,
+121410.0
+]
+},
+{
+"crop": "berseem",
+"group": "fodder",
+"perennial": false,
+"plant_in": [
+"rabi"
+],
+"score": 55,
+"good": [
+"temperature",
+"water"
+],
+"weak": [
+"ph",
+"soil"
+],
+"days": 170,
+"water_mm": 650,
+"cost": "low",
+"yield_kg_acre": [
+24280.0,
+36420.0
+]
+},
+{
+"crop": "lucerne",
+"group": "fodder",
+"perennial": true,
+"plant_in": [
+"rabi"
+],
+"score": 55,
+"good": [
+"temperature",
+"water"
+],
+"weak": [
+"ph",
+"soil"
+],
+"days": 73,
+"water_mm": 1100,
+"cost": "medium",
+"yield_kg_acre": [
+24280.0,
+40470.0
+]
+}
+],
+"medicinal": [
+{
+"crop": "lemongrass",
+"group": "medicinal",
+"perennial": true,
+"plant_in": [
+"kharif"
+],
+"score": 95,
+"good": [
+"ph",
+"temperature",
+"water",
+"soil"
+],
+"weak": [],
+"days": 146,
+"water_mm": 900,
+"cost": "low",
+"yield_kg_acre": [
+6070.0,
+12140.0
+]
+},
+{
+"crop": "aloe_vera",
+"group": "medicinal",
+"perennial": true,
+"plant_in": [
+"kharif"
+],
+"score": 58,
+"good": [
+"temperature",
+"water",
+"soil"
+],
+"weak": [
+"ph"
+],
+"days": 292,
+"water_mm": 450,
+"cost": "low",
+"yield_kg_acre": [
+12140.0,
+20230.0
+]
+}
+]
+},
+"off_season": [
+{
+"crop": "pearl_millet",
+"group": "cereal",
+"plant_in": [
+"kharif",
+"zaid"
+]
+},
+{
+"crop": "foxtail_millet",
+"group": "cereal",
+"plant_in": [
+"kharif",
+"zaid"
+]
+},
+{
+"crop": "little_millet",
+"group": "cereal",
+"plant_in": [
+"kharif"
+]
+},
+{
+"crop": "kodo_millet",
+"group": "cereal",
+"plant_in": [
+"kharif"
+]
+},
+{
+"crop": "pigeonpea",
+"group": "pulse",
+"plant_in": [
+"kharif"
+]
+},
+{
+"crop": "cowpea",
+"group": "pulse",
+"plant_in": [
+"kharif",
+"zaid"
+]
+},
+{
+"crop": "moth_bean",
+"group": "pulse",
+"plant_in": [
+"kharif"
+]
+},
+{
+"crop": "soybean",
+"group": "oilseed",
+"plant_in": [
+"kharif"
+]
+},
+{
+"crop": "sesame",
+"group": "oilseed",
+"plant_in": [
+"kharif",
+"zaid"
+]
+},
+{
+"crop": "castor",
+"group": "oilseed",
+"plant_in": [
+"kharif"
+]
+},
+{
+"crop": "cotton",
+"group": "cash",
+"plant_in": [
+"kharif"
+]
+},
+{
+"crop": "jute",
+"group": "cash",
+"plant_in": [
+"kharif",
+"zaid"
+]
+},
+{
+"crop": "okra",
+"group": "vegetable",
+"plant_in": [
+"kharif",
+"zaid"
+]
+},
+{
+"crop": "cucumber",
+"group": "vegetable",
+"plant_in": [
+"kharif",
+"zaid"
+]
+},
+{
+"crop": "bottle_gourd",
+"group": "vegetable",
+"plant_in": [
+"kharif",
+"zaid"
+]
+},
+{
+"crop": "bitter_gourd",
+"group": "vegetable",
+"plant_in": [
+"kharif",
+"zaid"
+]
+},
+{
+"crop": "ridge_gourd",
+"group": "vegetable",
+"plant_in": [
+"kharif",
+"zaid"
+]
+},
+{
+"crop": "ash_gourd",
+"group": "vegetable",
+"plant_in": [
+"kharif",
+"zaid"
+]
+},
+{
+"crop": "pumpkin",
+"group": "vegetable",
+"plant_in": [
+"kharif",
+"zaid"
+]
+},
+{
+"crop": "cluster_bean",
+"group": "vegetable",
+"plant_in": [
+"kharif",
+"zaid"
+]
+},
+{
+"crop": "cassava",
+"group": "vegetable",
+"plant_in": [
+"kharif"
+]
+},
+{
+"crop": "colocasia",
+"group": "vegetable",
+"plant_in": [
+"kharif",
+"zaid"
+]
+},
+{
+"crop": "elephant_yam",
+"group": "vegetable",
+"plant_in": [
+"kharif"
+]
+},
+{
+"crop": "turmeric",
+"group": "spice",
+"plant_in": [
+"kharif"
+]
+},
+{
+"crop": "ginger",
+"group": "spice",
+"plant_in": [
+"kharif"
+]
+},
+{
+"crop": "ashwagandha",
+"group": "medicinal",
+"plant_in": [
+"kharif"
+]
+},
+{
+"crop": "holy_basil",
+"group": "medicinal",
+"plant_in": [
+"kharif",
+"zaid"
+]
+}
+],
+"tips": [
+"add_lime",
+"add_compost",
+"low_n",
+"low_p"
+],
+"missing": []
+},
+"advice": {
+"tomato": {
+"date": "2026-12-23",
+"stage": {
+"stage": "vegetative",
+"age": 45,
+"days": 125,
+"next_in": 12
+},
+"items": [
+{
+"kind": "irrigation",
+"code": "irrigate_now",
+"urgent": true,
+"params": {
+"mm": 69,
+"litres": 555000
+}
+},
+{
+"kind": "fertilizer",
+"code": "top_dress_vegetative",
+"urgent": false,
+"params": {
+"urea": 88,
+"soil_based": true,
+"hold_for_rain": false
+}
+},
+{
+"kind": "protection",
+"code": "take_photo",
+"urgent": false,
+"params": {}
+},
+{
+"kind": "protection",
+"code": "fungal_risk",
+"urgent": false,
+"params": {
+"issue": "blight"
+}
+},
+{
+"kind": "protection",
+"code": "heat",
+"urgent": true,
+"params": {
+"temp": 41
+}
+}
+],
+"forecast": [
+{
+"date": "2026-12-23",
+"tmax": 41,
+"tmin": 18,
+"rain": 0,
+"humidity": 85,
+"et0": 6
+},
+{
+"date": "2026-12-24",
+"tmax": 41,
+"tmin": 18,
+"rain": 0,
+"humidity": 85,
+"et0": 6
+},
+{
+"date": "2026-12-25",
+"tmax": 41,
+"tmin": 18,
+"rain": 0,
+"humidity": 85,
+"et0": 6
+},
+{
+"date": "2026-12-26",
+"tmax": 41,
+"tmin": 18,
+"rain": 0,
+"humidity": 85,
+"et0": 6
+},
+{
+"date": "2026-12-27",
+"tmax": 41,
+"tmin": 18,
+"rain": 0,
+"humidity": 85,
+"et0": 6
+},
+{
+"date": "2026-12-28",
+"tmax": 41,
+"tmin": 18,
+"rain": 0,
+"humidity": 85,
+"et0": 6
+},
+{
+"date": "2026-12-29",
+"tmax": 41,
+"tmin": 18,
+"rain": 0,
+"humidity": 85,
+"et0": 6
+}
+],
+"forecast_age_hours": 1
+},
+"mango": {
+"date": "2026-12-23",
+"stage": {
+"stage": "establishing",
+"age": 200,
+"days": 1460,
+"next_in": 1261
+},
+"items": [
+{
+"kind": "irrigation",
+"code": "irrigate_now",
+"urgent": true,
+"params": {
+"mm": 67,
+"litres": 541000
+}
+},
+{
+"kind": "fertilizer",
+"code": "perennial",
+"urgent": false,
+"params": {}
+},
+{
+"kind": "protection",
+"code": "take_photo",
+"urgent": false,
+"params": {}
+},
+{
+"kind": "protection",
+"code": "fungal_risk",
+"urgent": false,
+"params": {
+"issue": "leaf_spot"
+}
+},
+{
+"kind": "protection",
+"code": "heat",
+"urgent": true,
+"params": {
+"temp": 41
+}
+}
+],
+"forecast": [
+{
+"date": "2026-12-23",
+"tmax": 41,
+"tmin": 18,
+"rain": 0,
+"humidity": 85,
+"et0": 6
+},
+{
+"date": "2026-12-24",
+"tmax": 41,
+"tmin": 18,
+"rain": 0,
+"humidity": 85,
+"et0": 6
+},
+{
+"date": "2026-12-25",
+"tmax": 41,
+"tmin": 18,
+"rain": 0,
+"humidity": 85,
+"et0": 6
+},
+{
+"date": "2026-12-26",
+"tmax": 41,
+"tmin": 18,
+"rain": 0,
+"humidity": 85,
+"et0": 6
+},
+{
+"date": "2026-12-27",
+"tmax": 41,
+"tmin": 18,
+"rain": 0,
+"humidity": 85,
+"et0": 6
+},
+{
+"date": "2026-12-28",
+"tmax": 41,
+"tmin": 18,
+"rain": 0,
+"humidity": 85,
+"et0": 6
+},
+{
+"date": "2026-12-29",
+"tmax": 41,
+"tmin": 18,
+"rain": 0,
+"humidity": 85,
+"et0": 6
+}
+],
+"forecast_age_hours": 1
+}
+},
+"treatment": {
+"organic": [
+"remove_leaves",
+"no_overhead_water",
+"improve_airflow"
+],
+"chemical": {
+"name": "Mancozeb 75% WP",
+"dose": "2 g / L"
+},
+"ask_kvk": false
+}
+}

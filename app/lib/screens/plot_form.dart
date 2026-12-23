@@ -91,7 +91,7 @@ class _PlotFormState extends ConsumerState<PlotForm> {
           Padding(
             padding: const EdgeInsets.only(top: 8),
             child: Row(children: [
-              const Icon(Icons.check_circle, color: green),
+              Icon(Icons.check_circle, color: context.leaf),
               const SizedBox(width: 8),
               Text('${_at!.latitude.toStringAsFixed(4)}, ${_at!.longitude.toStringAsFixed(4)}'),
             ]),
@@ -141,7 +141,7 @@ class _MapPickerState extends ConsumerState<MapPicker> {
                 const SimpleAttributionWidget(source: Text('OpenStreetMap contributors')),
               ],
             ),
-            const IgnorePointer(child: Padding(padding: EdgeInsets.only(bottom: 48), child: Icon(Icons.location_pin, size: 52, color: red))),
+            IgnorePointer(child: Padding(padding: const EdgeInsets.only(bottom: 48), child: Icon(Icons.location_pin, size: 52, color: context.red))),
           ]),
         ),
         Padding(padding: const EdgeInsets.all(16), child: FilledButton(onPressed: () => Navigator.pop(context, _centre), child: Text(d.t('save')))),

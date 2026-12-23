@@ -74,7 +74,7 @@ class _CropsScreenState extends ConsumerState<CropsScreen> {
           if (c['score'] == null) _OffSeason(d, c) else _CropCard(d, c, q.isEmpty ? i : 1, () => _start(d, c)),
         if (tips.isNotEmpty)
           Panel(
-            color: const Color(0xFFF1EAD8),
+            color: context.tip,
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Row(children: [Expanded(child: Text(d.t('improve_soil'), style: context.text.titleMedium)), SpeakButton(tips.map((t) => d.t('t.$t')).join(' '), compact: true)]),
               for (final t in tips) Padding(padding: const EdgeInsets.only(top: 8), child: Text('• ${d.t('t.$t')}', style: context.text.bodyLarge)),
@@ -100,8 +100,8 @@ class _Note extends StatelessWidget {
   final String text;
   @override
   Widget build(BuildContext context) => Panel(
-      color: const Color(0xFFFFF4DF),
-      child: Row(children: [const Icon(Icons.info_outline, color: amber), const SizedBox(width: 12), Expanded(child: Text(text, style: context.text.bodyMedium))]));
+      color: context.warn,
+      child: Row(children: [Icon(Icons.info_outline, color: context.amber), const SizedBox(width: 12), Expanded(child: Text(text, style: context.text.bodyMedium))]));
 }
 
 String _seasons(AppData d, Doc c) => (c['plant_in'] as List).map((s) => d.t('season.$s')).join(', ');
@@ -145,13 +145,13 @@ class _CropCard extends StatelessWidget {
       d.t('cost.${c['cost']}'),
     ];
     return Panel(
-      edge: rank == 0 ? green : null,
+      edge: rank == 0 ? context.leaf : null,
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
           Text(cropIcons[c['crop']] ?? '🌱', style: const TextStyle(fontSize: 40)),
           const SizedBox(width: 12),
           Expanded(child: Text(name, style: context.text.titleLarge)),
-          Text('${c['score']}%', style: context.text.titleLarge?.copyWith(color: (c['score'] as num) >= 70 ? green : amber)),
+          Text('${c['score']}%', style: context.text.titleLarge?.copyWith(color: (c['score'] as num) >= 70 ? context.leaf : context.amber)),
           SpeakButton('$name. ${why.join('. ')}. ${facts.join('. ')}', compact: true),
         ]),
         const SizedBox(height: 8),

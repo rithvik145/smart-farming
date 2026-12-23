@@ -19,10 +19,10 @@ class SoilCard extends ConsumerWidget {
     return Panel(
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
-          const Icon(Icons.science, size: 34, color: soil),
+          Icon(Icons.science, size: 34, color: context.earth),
           const SizedBox(width: 12),
           Expanded(child: Text(d.t('soil_test'), style: context.text.titleMedium)),
-          if (test != null) const Icon(Icons.check_circle, color: green),
+          if (test != null) Icon(Icons.check_circle, color: context.leaf),
         ]),
         if (test != null) Padding(padding: const EdgeInsets.only(top: 8), child: _Values(d, test['values'] as Map)),
         for (final s in fresh) _pending(context, d, s),
@@ -45,7 +45,7 @@ class SoilCard extends ConsumerWidget {
     final Widget body;
     if (s['status'] == 'failed') {
       final key = 'e.${s['error']}';
-      body = Text(d.t(const {'e.not_soil_card', 'e.card_unreadable', 'e.not_soil'}.contains(key) ? key : 'e.other'), style: const TextStyle(color: red, fontSize: 16));
+      body = Text(d.t(const {'e.not_soil_card', 'e.card_unreadable', 'e.not_soil'}.contains(key) ? key : 'e.other'), style: TextStyle(color: context.red, fontSize: 16));
     } else if (s['status'] != 'ready') {
       body = Text(waitingText(d, s['id']));
     } else if (s['source'] == 'card') {
@@ -80,7 +80,7 @@ class _Values extends StatelessWidget {
           if (values[k] != null)
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-              decoration: BoxDecoration(color: const Color(0xFFF1EAD8), borderRadius: BorderRadius.circular(8)),
+              decoration: BoxDecoration(color: context.tip, borderRadius: BorderRadius.circular(8)),
               child: Text('${k == 'ph' ? 'pH' : k == 'zn' || k == 'fe' ? '${k[0].toUpperCase()}${k[1]}' : k.toUpperCase()} ${values[k]}', style: const TextStyle(fontWeight: FontWeight.w600)),
             ),
       ]);

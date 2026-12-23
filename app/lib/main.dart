@@ -43,7 +43,14 @@ class FarmApp extends ConsumerWidget {
     return MaterialApp(
       title: 'Smart Farming',
       debugShowCheckedModeBanner: false,
-      theme: appTheme(),
+      theme: appTheme(Brightness.light),
+      darkTheme: appTheme(Brightness.dark),
+      themeMode: {'light': ThemeMode.light, 'dark': ThemeMode.dark}[data?.theme] ?? ThemeMode.system,
+      builder: (context, child) {
+        final phone = MediaQuery.textScalerOf(context).scale(1);
+        return MediaQuery(
+            data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear((phone * (textSizes[data?.size] ?? 1)).clamp(0.8, 1.9))), child: child!);
+      },
       locale: Locale(data?.lang ?? 'en'),
       supportedLocales: [for (final l in languages.keys) Locale(l)],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,

@@ -6,7 +6,7 @@ const _order = ['en', 'hi', 'te', 'ta'];
 String tr(String lang, String key, [Map<String, Object?> args = const {}]) {
   final row = strings[key];
   if (row == null) return key;
-  var text = row[_order.indexOf(lang) < 0 ? 0 : _order.indexOf(lang)];
+  var text = row[_order.contains(lang) ? _order.indexOf(lang) : 0];
   args.forEach((k, v) => text = text.replaceAll('{$k}', '$v'));
   return text;
 }
