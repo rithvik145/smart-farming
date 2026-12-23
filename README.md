@@ -44,3 +44,8 @@ cd app && flutter test
 
 ## Outside services
 Open-Meteo gets rounded plot coordinates (its free tier is for non-commercial use). OpenStreetMap serves map tiles. Claude receives the photos; Opus 5.6 requires 30-day data retention.
+
+## Crops
+
+`server/app/crops.py` holds 115 crops in 11 groups. The figures are drafts from general knowledge: an agronomist must check them before real farmers rely on them.
+After changing crops, rules or texts, run `bash demo/make_data.sh`; `server/tests/test_demo_rules.py` checks that the demo still gives the same answers as the server.

@@ -9,7 +9,7 @@ from app.recommend import recommend
 
 T = date(2026, 7, 20)
 GOOD = {"ph": 6.8, "n": 300, "p": 18, "k": 200, "oc": 0.6}
-WET = {"mean_temp": 27, "rain_mm": 800}
+WET = {"mean_temp": 27, "rain_mm": 800, "year_temp": 26, "year_rain": 1000}
 
 
 def wx(rain=0.0, et0=5.0, humidity=60, tmax=32, tmin=24, future_rain=None):
@@ -45,13 +45,13 @@ def test_ranking_respects_season(season):
 
 
 def test_dry_rainfed_land_never_gets_paddy_or_cane():
-    r = recommend(GOOD, {"mean_temp": 28, "rain_mm": 250}, "kharif", "rainfed", "red")["crops"]
+    r = recommend(GOOD, {"mean_temp": 28, "rain_mm": 250, "year_temp": 27, "year_rain": 400}, "kharif", "rainfed", "red")["crops"]
     assert not {"rice", "sugarcane"} & {c["crop"] for c in r}
 
 
 def test_wet_canal_land_offers_rice():
-    r = recommend({"ph": 7, "n": 250, "p": 15, "k": 200}, {"mean_temp": 29.2, "rain_mm": 840}, "kharif", "canal", "clay")["crops"]
-    assert r[0]["crop"] == "rice"
+    r = recommend({"ph": 7, "n": 250, "p": 15, "k": 200}, {"mean_temp": 29.2, "rain_mm": 840, "year_temp": 28, "year_rain": 1050}, "kharif", "canal", "clay")["crops"]
+    assert "rice" in [c["crop"] for c in r] and next(c for c in r if c["group"] == "cereal")["crop"] == "rice"
 
 
 def test_acid_soil_gets_lime_and_missing_data_is_reported():
@@ -119,3 +119,54 @@ def test_card_units_and_nonsense():
     assert c == {"ph": 7.1, "n": 224.0}
     with pytest.raises(vision.Rejected):
         vision.clean_card({})
+
+
+def test_crop_table_is_sane():
+    assert len(CROPS) >= 100
+    for name, c in CROPS.items():
+        for lo, hi in (c.ph, c.temp, c.yield_t_ha):
+            assert lo < hi, name
+        assert 3.5 < c.ph[0] and c.ph[1] <= 9 and 20 <= c.days <= 3000 and 200 <= c.water_mm <= 2200, name
+        assert (c.npk is None) == c.perennial and c.seasons and c.soils, name
+
+
+@pytest.mark.parametrize("place,season,water,good,bad", [
+    # yearly climate decides trees: hills, humid coast, dry plateau
+    ({"mean_temp": 9, "rain_mm": 250, "year_temp": 13, "year_rain": 1000}, "rabi", "canal", {"apple", "pear"}, {"mango", "coconut", "banana"}),
+    ({"mean_temp": 27, "rain_mm": 2200, "year_temp": 27, "year_rain": 3000}, "kharif", "rainfed", {"coconut", "arecanut"}, {"apple", "ber", "pomegranate"}),
+    ({"mean_temp": 24, "rain_mm": 30, "year_temp": 27, "year_rain": 600}, "rabi", "drip", {"pomegranate", "ber", "guava"}, {"apple", "tea", "cardamom"}),
+])
+def test_trees_match_the_climate(place, season, water, good, bad):
+    soil = {"ph": 6.3, "n": 300, "p": 18, "k": 200}
+    score = {r["crop"]: r["score"] for r in recommend(soil, place, season, water, "loamy", limit=99)["groups"]["fruit"]}
+    score |= {r["crop"]: r["score"] for r in recommend(soil, place, season, water, "loamy", limit=99)["groups"].get("plantation", [])}
+    score |= {r["crop"]: r["score"] for r in recommend(soil, place, season, water, "loamy", limit=99)["groups"].get("spice", [])}
+    assert min(score[c] for c in good) >= 75 and max(score[c] for c in bad) <= 60, {c: score[c] for c in good | bad}
+
+
+def test_best_five_are_varied():
+    r = recommend(GOOD, WET, "kharif", "canal", "loamy")["crops"]
+    groups = [c["group"] for c in r]
+    assert len(r) == 5 and max(groups.count(g) for g in groups) <= 2
+
+
+def test_perennial_and_leafy_stages():
+    assert stage_of("mango", T - timedelta(days=400), T)["stage"] == "establishing"
+    assert stage_of("mango", T - timedelta(days=3000), T)["stage"] == "bearing"
+    assert stage_of("carrot", T - timedelta(days=60), T)["stage"] == "bulking"
+    a = advice(crop="mango", sowing=T - timedelta(days=400))
+    assert "perennial" in codes(a) and a["items"][0]["kind"] == "irrigation"
+
+
+def test_every_crop_is_listed_once():
+    for season in ("kharif", "rabi", "zaid"):
+        r = recommend(GOOD, WET, season, "canal", "loamy")
+        names = [c["crop"] for g in r["groups"].values() for c in g] + [c["crop"] for c in r["off_season"]]
+        assert sorted(names) == sorted(CROPS)
+
+
+def test_rainfed_winter_land():
+    dry = {"mean_temp": 25, "rain_mm": 21, "year_temp": 26, "year_rain": 850}
+    black = recommend({"ph": 7.5, "n": 250, "p": 15, "k": 200}, dry, "rabi", "rainfed", "black")["crops"]
+    assert black[0]["crop"] in ("chickpea", "safflower", "linseed") and black[0]["score"] >= 60
+    assert not any(c["perennial"] for c in black)

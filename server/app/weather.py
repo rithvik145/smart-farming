@@ -38,16 +38,20 @@ def fetch_forecast(lat, lon):
 
 
 def fetch_climate(lat, lon, start):
-    """Average of the coming 120 days over the last three years."""
-    temps, rains = [], []
+    """The coming 120 days and the whole year, averaged over the last three years."""
+    temps, rains, year_t, year_r = [], [], [], []
     for back in (1, 2, 3):
         s = start - timedelta(days=365 * back)
         d = _get(ARCHIVE, {"latitude": lat, "longitude": lon, "timezone": "Asia/Kolkata",
-                           "start_date": s.isoformat(), "end_date": (s + timedelta(days=119)).isoformat(),
+                           "start_date": s.isoformat(), "end_date": (s + timedelta(days=364)).isoformat(),
                            "daily": "temperature_2m_mean,precipitation_sum"})
-        temps += [t for t in d["temperature_2m_mean"] if t is not None]
-        rains.append(sum(r for r in d["precipitation_sum"] if r is not None))
-    return {"mean_temp": round(sum(temps) / len(temps), 1), "rain_mm": round(sum(rains) / len(rains))}
+        t, r = d["temperature_2m_mean"], d["precipitation_sum"]
+        temps += [x for x in t[:120] if x is not None]
+        year_t += [x for x in t if x is not None]
+        rains.append(sum(x for x in r[:120] if x is not None))
+        year_r.append(sum(x for x in r if x is not None))
+    return {"mean_temp": round(sum(temps) / len(temps), 1), "rain_mm": round(sum(rains) / len(rains)),
+            "year_temp": round(sum(year_t) / len(year_t), 1), "year_rain": round(sum(year_r) / len(year_r))}
 
 
 def _cached(db, key, fresh, usable, fetch):
@@ -73,6 +77,6 @@ def get_forecast(db, lat, lon):
 
 def get_climate(db, lat, lon):
     lat, lon, start = round(lat, 1), round(lon, 1), today_local().replace(day=1)
-    data, _ = _cached(db, f"c:{lat}:{lon}:{start}", timedelta(days=40), timedelta(days=90),
+    data, _ = _cached(db, f"c2:{lat}:{lon}:{start}", timedelta(days=40), timedelta(days=90),
                       lambda: fetch_climate(lat, lon, start))
     return data
