@@ -61,11 +61,51 @@ class Panel extends StatelessWidget {
         padding: const EdgeInsets.only(bottom: 12),
         child: Material(
           color: color ?? context.card,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14), side: BorderSide(color: edge ?? context.line, width: edge == null ? 1 : 2)),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18), side: BorderSide(color: edge ?? context.line, width: edge == null ? 1 : 2)),
           clipBehavior: Clip.antiAlias,
           child: InkWell(onTap: onTap, child: Padding(padding: const EdgeInsets.all(16), child: child)),
         ),
       );
+}
+
+/// Green banner at the top of the main screens.
+class GreenBanner extends StatelessWidget {
+  const GreenBanner({super.key, required this.child});
+  final Widget child;
+  @override
+  Widget build(BuildContext context) => Container(
+        margin: const EdgeInsets.only(bottom: 16),
+        padding: const EdgeInsets.all(18),
+        decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(20), gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF2F8A4E), green])),
+        child: IconTheme.merge(data: const IconThemeData(color: Colors.white), child: DefaultTextStyle.merge(style: const TextStyle(color: Colors.white, fontSize: 17), child: child)),
+      );
+}
+
+/// A match score drawn as a ring.
+class ScoreRing extends StatelessWidget {
+  const ScoreRing(this.score, {super.key});
+  final num score;
+  @override
+  Widget build(BuildContext context) => SizedBox(
+        width: 60, height: 60,
+        child: Stack(fit: StackFit.expand, children: [
+          CircularProgressIndicator(value: score / 100, strokeWidth: 6, color: score >= 60 ? context.leaf : context.amber, backgroundColor: context.line),
+          Center(child: Text('$score%', textScaler: TextScaler.noScaling, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: score >= 60 ? context.leaf : context.amber))),
+        ]),
+      );
+}
+
+class Facts extends StatelessWidget {
+  const Facts(this.facts, {super.key});
+  final List<String> facts;
+  @override
+  Widget build(BuildContext context) => Wrap(spacing: 8, runSpacing: 8, children: [
+        for (final f in facts)
+          Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5), decoration: BoxDecoration(color: context.tip, borderRadius: BorderRadius.circular(10)),
+              child: Text(f, style: const TextStyle(fontWeight: FontWeight.w600))),
+      ]);
 }
 
 /// Large icon button used for every main choice.
@@ -81,7 +121,7 @@ class BigTile extends StatelessWidget {
         button: true,
         child: Material(
           color: selected ? green : context.card,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14), side: BorderSide(color: selected ? green : context.line, width: 1.5)),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18), side: BorderSide(color: selected ? green : context.line, width: 1.5)),
           clipBehavior: Clip.antiAlias,
           child: InkWell(
             onTap: onTap,

@@ -38,13 +38,14 @@ class _HomeState extends ConsumerState<HomeScreen> with WidgetsBindingObserver {
   Widget build(BuildContext context) {
     final d = ref.watch(appProvider).requireValue;
     return Scaffold(
-      appBar: AppBar(title: Text(d.t('my_fields')), actions: const [SettingsButton()]),
+      appBar: AppBar(title: Text(d.t('app')), actions: const [SettingsButton()]),
       body: Column(children: [
         const SyncBar(),
         Expanded(
           child: RefreshIndicator(
             onRefresh: ref.read(appProvider.notifier).sync,
             child: ListView(padding: const EdgeInsets.all(16), children: [
+              _Greeting(d),
               if (d.plots.isEmpty)
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 48),
@@ -54,12 +55,38 @@ class _HomeState extends ConsumerState<HomeScreen> with WidgetsBindingObserver {
                     Text(d.t('no_fields'), style: context.text.titleMedium, textAlign: TextAlign.center),
                   ]),
                 ),
+              if (d.plots.isNotEmpty) Padding(padding: const EdgeInsets.only(bottom: 10), child: Text(d.t('my_fields'), style: context.text.titleLarge)),
               for (final p in d.plots) _PlotCard(d, p),
               const SizedBox(height: 8),
               FilledButton.icon(onPressed: () => context.go(const PlotForm()), icon: const Icon(Icons.add, size: 30), label: Text(d.t('add_field'))),
             ]),
           ),
         ),
+      ]),
+    );
+  }
+}
+
+class _Greeting extends StatelessWidget {
+  const _Greeting(this.d);
+  final AppData d;
+  @override
+  Widget build(BuildContext context) {
+    final today = isoDate(DateTime.now());
+    final w = [for (final a in d.advice.values) ...((a['forecast'] ?? []) as List)].where((x) => x['date'] == today).firstOrNull;
+    return GreenBanner(
+      child: Row(children: [
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(niceDate(d.lang, today)),
+            Text('${d.t('hello')}, ${d.farmer?['name'] ?? ''}', style: const TextStyle(fontSize: 23, fontWeight: FontWeight.w800)),
+          ]),
+        ),
+        if (w != null)
+          Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
+            Icon((w['rain'] as num) >= 2 ? Icons.cloudy_snowing : Icons.wb_sunny, size: 36, color: const Color(0xFFFFD766)),
+            Text('${(w['tmax'] as num).round()}° / ${(w['tmin'] as num).round()}°', style: const TextStyle(fontWeight: FontWeight.w700)),
+          ]),
       ]),
     );
   }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 
 import '../core/app_state.dart';
 import '../core/local_db.dart';
@@ -55,21 +56,26 @@ class FieldScreen extends ConsumerWidget {
     final stage = a?['stage'];
     final items = ((a?['items'] ?? []) as List).cast<Doc>();
     return [
-      Panel(
-        child: Row(children: [
-          Text(cropIcons[c['crop']] ?? '🌱', style: const TextStyle(fontSize: 48)),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(d.t('c.${c['crop']}'), style: context.text.titleLarge),
-              if (stage != null) ...[
-                Text(d.t('s.${stage['stage']}'), style: context.text.bodyLarge),
-                const SizedBox(height: 8),
-                LinearProgressIndicator(value: ((stage['age'] as num) / (stage['days'] as num)).clamp(0.0, 1.0).toDouble(), minHeight: 10, borderRadius: BorderRadius.circular(5)),
-                if ((stage['age'] as num) >= 0) Text(d.t('day_of', {'a': stage['age'], 'b': stage['days']})),
-              ],
-            ]),
-          ),
+      GreenBanner(
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(children: [
+            Text(cropIcons[c['crop']] ?? '🌱', style: const TextStyle(fontSize: 48)),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(d.t('c.${c['crop']}'), style: const TextStyle(fontSize: 23, fontWeight: FontWeight.w800)),
+                if (stage != null) Text(d.t('s.${stage['stage']}')),
+              ]),
+            ),
+          ]),
+          if (stage != null && (stage['age'] as num) >= 0 && stage['age'] <= stage['days']) ...[
+            const SizedBox(height: 12),
+            LinearProgressIndicator(
+                value: ((stage['age'] as num) / (stage['days'] as num)).clamp(0.0, 1.0).toDouble(),
+                minHeight: 10, borderRadius: BorderRadius.circular(5), color: Colors.white, backgroundColor: Colors.white24),
+            const SizedBox(height: 6),
+            Text(d.t('day_of', {'a': stage['age'], 'b': stage['days']})),
+          ],
         ]),
       ),
       FilledButton.icon(
@@ -106,7 +112,7 @@ String adviceText(AppData d, Doc i) {
     if (p['date'] != null) 'date': niceDate(d.lang, p['date']),
     if (p['issue'] != null) 'issue': d.t('i.${p['issue']}'),
     if (p['severity'] != null) 'severity': d.t('sv.${p['severity']}'),
-    if (p['litres'] != null) 'litres': (p['litres'] as num).round(),
+    if (p['litres'] != null) 'litres': NumberFormat.decimalPattern('en_IN').format((p['litres'] as num).round()),
   };
   return [
     d.t('a.${i['code']}', args),
@@ -128,7 +134,7 @@ class AdviceCard extends ConsumerWidget {
     return Panel(
       edge: urgent ? context.amber : null,
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Icon(_icons[item['kind']], size: 38, color: urgent ? amber : green),
+        Icon(_icons[item['kind']], size: 38, color: urgent ? context.amber : context.leaf),
         const SizedBox(width: 14),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
